@@ -57,6 +57,7 @@
   <nav aria-label="Main">
     <a href="#hall">The hall</a>
     <a href="#room-2">The platform</a>
+    <a href="#memory">Memory Revival</a>
     <a href="#room-5">Roadmap</a>
     <a href="#room-7">Tickets</a>
   </nav>
@@ -209,6 +210,64 @@
   <p class="engraving">Immersive, affordable and inclusive, through one platform.</p>
 </section>
 
+<!-- NEW ROOM: Memory Revival -->
+<section class="room room-memory" id="memory" data-name="Memory Revival"
+  data-guide="Memory Revival. Share your story and upload personal photographs. MUSEVERSE transforms your memories into immersive environments that let you virtually relive those special moments. Your photographs stay on your own device.">
+  <div class="room-head">
+    <p class="room-no">New · Memory Revival</p>
+    <h2>Step back into a moment you love</h2>
+    <p class="lede">Share your story and upload personal photographs. MUSEVERSE transforms your memories into immersive, AI-generated environments that let you virtually relive those special moments.</p>
+    <button class="listen" type="button"><svg class="ico"><use href="#i-speaker"/></svg><span>Listen</span></button>
+  </div>
+
+  <form class="mr-form" id="mr-form" novalidate>
+    <div class="mr-field">
+      <label for="mr-title">Name this memory</label>
+      <input id="mr-title" type="text" maxlength="60" placeholder="Grandma’s garden, summer 2009" autocomplete="off">
+    </div>
+    <div class="mr-field mr-wide">
+      <label for="mr-story">Your story</label>
+      <textarea id="mr-story" rows="5" maxlength="1200" placeholder="Tell us what happened. Who was there, what you could hear and smell, how it felt. Short sentences work best."></textarea>
+    </div>
+    <div class="mr-field">
+      <label for="mr-mood">Atmosphere</label>
+      <select id="mr-mood">
+        <option value="auto">Let MUSEVERSE choose from my story</option>
+        <option value="golden">Golden hour · warm</option>
+        <option value="calm">Calm · cool and quiet</option>
+        <option value="joy">Joyful · bright</option>
+        <option value="night">Starlit · night</option>
+        <option value="sepia">Nostalgic · faded film</option>
+      </select>
+    </div>
+    <div class="mr-field mr-wide">
+      <label for="mr-photos">Photographs <span class="mr-hint">up to 8 images</span></label>
+      <label class="mr-drop" for="mr-photos"><svg class="ico-l"><use href="#i-sparkles"/></svg><span>Choose photographs</span></label>
+      <input id="mr-photos" class="mr-file" type="file" accept="image/*" multiple>
+      <ul class="mr-thumbs" id="mr-thumbs" aria-label="Selected photographs"></ul>
+    </div>
+    <div class="mr-actions mr-wide">
+      <button class="cta mr-go" id="mr-go" type="submit">Relive this memory</button>
+      <p class="mr-note" id="mr-msg" role="status">Photos and story are processed on your device in this preview. Nothing is uploaded.</p>
+    </div>
+  </form>
+</section>
+
+<div class="mr-viewer" id="mr-viewer" role="dialog" aria-modal="true" aria-labelledby="mr-v-title" hidden>
+  <div class="mr-stage" id="mr-stage"></div>
+  <div class="mr-fx" id="mr-fx" aria-hidden="true"></div>
+  <div class="mr-tint" id="mr-tint" aria-hidden="true"></div>
+  <div class="mr-ui">
+    <p class="mr-v-title" id="mr-v-title"></p>
+    <p class="mr-caption" id="mr-caption" aria-live="polite"></p>
+    <div class="mr-ctrls">
+      <button type="button" id="mr-pause">Pause</button>
+      <button type="button" id="mr-voice">Read aloud</button>
+      <button type="button" id="mr-close">Leave memory</button>
+    </div>
+  </div>
+</div>
+
 <!-- ROOM 4: market -->
 <section class="room room-tint" id="room-4" data-name="Visitors and market"
   data-guide="Room four. Who visits, and how big the opportunity is. Adoption of AI, VR and AR is growing, along with interest in virtual tourism and digital learning. The global VR market was valued at approximately 129 billion US dollars in 2025. Our visitors are students and educational institutions, travel enthusiasts and families, and senior citizens and people with disabilities. In India, we estimate a total addressable market of 1,200 crore rupees, a serviceable market of 120 crore, and an obtainable market of 1.2 crore.">
@@ -318,5 +377,6 @@
 </main>
 
 <script src="js/main.js" defer></script>
+<script src="js/memory.js" defer></script>
 </body>
 </html>

@@ -31,6 +31,7 @@ To try it locally, open `index.html` in any browser.
 index.html            all content
 css/style.css         styles (light gallery theme)
 js/main.js            optional: wall arrows, room lighting, Listen buttons
+js/memory.js          Memory Revival: story + photos become a full-screen scene (runs on the device)
 assets/               favicon and the eight hall paintings
 .nojekyll             tells GitHub Pages to serve the files as they are
 ```

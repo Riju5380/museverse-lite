@@ -340,3 +340,51 @@ a{color:inherit}
 }
 
 .t-price.t-text{font-size:26px;letter-spacing:-.02em;margin-top:18px}
+
+/* ===== Memory Revival ===== */
+.room-memory{background:var(--ivy);color:#F4F1EA}
+.room-memory .room-no{color:var(--brass-light)}
+.room-memory .lede{grid-column:1;color:#D5DDD6;max-width:60ch;margin-top:18px;font-size:19px;line-height:1.5}
+.room-memory .listen{background:transparent;color:#F4F1EA;border-color:rgba(255,255,255,.4)}
+.mr-form{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.mr-wide{grid-column:1/-1}
+.mr-field label:not(.mr-drop){display:block;font-weight:600;margin-bottom:10px;font-size:16px}
+.mr-hint{font-weight:400;opacity:.7;margin-left:6px}
+.mr-form input[type=text],.mr-form textarea,.mr-form select{width:100%;font:inherit;font-size:17px;color:var(--ink);background:#FAFAF8;border:1px solid transparent;border-radius:14px;padding:14px 16px}
+.mr-form textarea{resize:vertical;line-height:1.5}
+.mr-form :focus-visible,.mr-ctrls button:focus-visible{outline:3px solid var(--brass-light);outline-offset:2px}
+.mr-file{position:absolute;opacity:0;width:1px;height:1px}
+.mr-file:focus-visible+.mr-thumbs,.mr-file:focus-visible~*{outline:none}
+.mr-drop{display:flex;align-items:center;gap:14px;justify-content:center;border:1.5px dashed rgba(255,255,255,.45);border-radius:14px;padding:26px;cursor:pointer;font-size:17px}
+.mr-drop:hover,.mr-file:focus-visible~.mr-drop{background:rgba(255,255,255,.08)}
+.mr-drop .ico-l{width:28px;height:28px;stroke:var(--brass-light)}
+.mr-thumbs{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
+.mr-thumbs li{position:relative;width:84px;height:84px;border-radius:12px;overflow:hidden;background:#000}
+.mr-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.mr-thumbs button{position:absolute;top:4px;right:4px;width:24px;height:24px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:14px;line-height:1;cursor:pointer}
+.mr-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.mr-go{margin-top:0;background:var(--brass-light);color:var(--ink);border:0;cursor:pointer;font-family:inherit}
+.mr-go:hover{background:#fff}
+.mr-note{font-size:15px;color:#C5D0C7;max-width:52ch}
+.mr-note.err{color:#FFD7A8}
+
+.mr-viewer{position:fixed;inset:0;z-index:100;background:#000;color:#fff;overflow:hidden}
+.mr-viewer[hidden]{display:none}
+.mr-stage,.mr-fx,.mr-tint{position:absolute;inset:0}
+.mr-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+.mr-stage img.on{opacity:1;animation:mr-drift 14s ease-out forwards}
+@keyframes mr-drift{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+.mr-tint{pointer-events:none;mix-blend-mode:soft-light;background:var(--mr-grad);opacity:.85}
+.mr-viewer::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.65)),linear-gradient(transparent 55%,rgba(0,0,0,.75))}
+.mr-fx{pointer-events:none;z-index:2}
+.mr-fx i{position:absolute;bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:var(--mr-dot,#fff);opacity:0;animation:mr-float var(--d) linear var(--w) infinite}
+@keyframes mr-float{0%{transform:translate(0,0);opacity:0}15%{opacity:.8}100%{transform:translate(var(--x),-105vh);opacity:0}}
+.mr-ui{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 var(--pad-x) 40px;display:flex;flex-direction:column;gap:14px}
+.mr-v-title{font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-light)}
+.mr-caption{font-size:clamp(22px,3.4vw,40px);line-height:1.25;font-weight:500;max-width:30ch;min-height:2.5em;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.mr-ctrls{display:flex;gap:12px;flex-wrap:wrap}
+.mr-ctrls button{font:inherit;font-size:15px;color:#fff;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:10px 20px;cursor:pointer}
+.mr-ctrls button:hover{background:rgba(255,255,255,.2)}
+.mr-viewer.paused .mr-stage img.on,.mr-viewer.paused .mr-fx i{animation-play-state:paused}
+@media (max-width:760px){.mr-form{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.mr-stage img.on{animation:none;transform:scale(1.04)}.mr-fx{display:none}.mr-stage img{transition:none}}
